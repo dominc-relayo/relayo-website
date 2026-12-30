@@ -181,4 +181,89 @@ nav a:hover {
 
 #portfolio .service-card:hover {
     transform: translateY(-8px);
+}/* RELAYO - PROFESSIONAL DESIGN IMPROVEMENTS */
+
+/* Section headings */
+section h2 {
+    font-size: 34px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* Why Choose RELAYO */
+#why-us {
+    background: #101D30;
+}
+
+#why-us > p {
+    max-width: 650px;
+    color: #B9C8D5;
+}
+
+/* Portfolio cards */
+#portfolio .service-card {
+    text-align: left;
+    background: linear-gradient(145deg, #192D46, #142438);
+    border: 1px solid rgba(40, 201, 139, 0.35);
+}
+
+#portfolio .service-card span {
+    display: inline-block;
+    margin-top: 18px;
+    color: #28C98B;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Better spacing */
+.services-container {
+    align-items: stretch;
+}
+
+.service-card {
+    min-height: 180px;
+}
+
+/* Mobile improvements */
+@media (max-width: 650px) {
+    header {
+        padding: 20px 5%;
+    }
+
+    nav {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    .hero {
+        min-height: 65vh;
+        padding: 60px 6%;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    section:not(.hero) {
+        padding: 55px 6%;
+    }
+
+    section h2 {
+        font-size: 28px;
+    }
+
+    .services-container {
+        flex-direction: column;
+    }
+
+    .service-card {
+        width: 100%;
+        min-width: 0;
+    }
 }
