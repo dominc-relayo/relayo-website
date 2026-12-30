@@ -157,4 +157,28 @@ footer {
 
 nav a:hover {
     color: #28C98B;
+}/* PORTFOLIO SECTION */
+
+#portfolio {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+#portfolio h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+#portfolio > p {
+    max-width: 650px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+}
+
+#portfolio .service-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#portfolio .service-card:hover {
+    transform: translateY(-8px);
 }
