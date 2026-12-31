@@ -7,62 +7,56 @@ document.addEventListener("DOMContentLoaded", function () {
     // Scroll reveal animation
     const sections = document.querySelectorAll("main section");
 
-    const observer = new IntersectionObserver(function (entries) {
+    if ("IntersectionObserver" in window) {
 
-        entries.forEach(function (entry) {
+        const observer = new IntersectionObserver(function (entries) {
 
-            if (entry.isIntersecting) {
-                entry.target.classList.add("show");
-            }
+            entries.forEach(function (entry) {
+
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                }
+
+            });
+
+        }, {
+            threshold: 0.15
+        });
+
+        sections.forEach(function (section) {
+            section.classList.add("reveal");
+            observer.observe(section);
+        });
+
+    }
+
+    // Mobile navigation menu
+    const menuToggle = document.getElementById("menu-toggle");
+    const navMenu = document.getElementById("nav-menu");
+
+    if (menuToggle && navMenu) {
+
+        menuToggle.addEventListener("click", function () {
+
+            const isOpen = navMenu.classList.toggle("active");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+            menuToggle.textContent = isOpen ? "✕" : "☰";
 
         });
 
-    }, {
-        threshold: 0.15
-    });
+        navMenu.querySelectorAll("a").forEach(function (link) {
 
-    sections.forEach(function (section) {
-        section.classList.add("reveal");
-        observer.observe(section);
-    });
+            link.addEventListener("click", function () {
 
-});/* RELAYO - Scroll Reveal Animation */
+                navMenu.classList.remove("active");
+                menuToggle.textContent = "☰";
+                menuToggle.setAttribute("aria-expanded", "false");
 
-.reveal {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-}
+            });
 
-.reveal.show {
-    opacity: 1;
-    transform: translateY(0);
-}// RELAYO - Mobile Menu
+        });
 
-const menuToggle = document.getElementById("menu-toggle");
-const navMenu = document.getElementById("nav-menu");
-
-menuToggle.addEventListener("click", function () {
-
-    navMenu.classList.toggle("active");
-
-    const isOpen = navMenu.classList.contains("active");
-
-    menuToggle.setAttribute("aria-expanded", isOpen);
-
-    menuToggle.textContent = isOpen ? "✕" : "☰";
-
-});
-
-// Close menu after clicking a navigation link
-navMenu.querySelectorAll("a").forEach(function (link) {
-
-    link.addEventListener("click", function () {
-
-        navMenu.classList.remove("active");
-        menuToggle.textContent = "☰";
-        menuToggle.setAttribute("aria-expanded", "false");
-
-    });
+    }
 
 });
