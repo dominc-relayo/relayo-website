@@ -336,4 +336,34 @@ footer {
     transform: translateY(-8px);
     box-shadow: 0 10px 30px rgba(0, 212, 255, 0.12);
     border-color: #00D4FF;
+}/* RELAYO - Responsive Design */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .services-container {
+        flex-direction: column;
+    }
+
+    .service-card {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    section {
+        padding: 40px 20px;
+    }
 }
