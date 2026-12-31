@@ -1,20 +1,29 @@
 /* RELAYO - Main JavaScript */
 
-// Wait for the page to load
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Welcome message in the browser console
     console.log("Welcome to RELAYO!");
 
-    // Smooth navigation
-    const navigationLinks = document.querySelectorAll("nav a");
+    // Scroll reveal animation
+    const sections = document.querySelectorAll("main section");
 
-    navigationLinks.forEach(function (link) {
+    const observer = new IntersectionObserver(function (entries) {
 
-        link.addEventListener("click", function () {
-            console.log("Navigation clicked:", link.textContent);
+        entries.forEach(function (entry) {
+
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+            }
+
         });
 
+    }, {
+        threshold: 0.15
+    });
+
+    sections.forEach(function (section) {
+        section.classList.add("reveal");
+        observer.observe(section);
     });
 
 });
